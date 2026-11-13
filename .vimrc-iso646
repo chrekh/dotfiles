@@ -1,0 +1,18 @@
+" ISO 646 keymap for åäö, same as ~/.keymap-iso646.
+" Loaded via VIMINIT, set by .bashrc. Written without +eval so that it
+" also works in vim-tiny/vim-minimal.
+" .vimrc sets compatible, which puts '<' in cpo and disables <Bar> etc.
+set cpo-=<
+noremap  å }
+noremap! å }
+noremap  ä {
+noremap! ä {
+noremap  ö <Bar>
+noremap! ö <Bar>
+noremap  Å ]
+noremap! Å ]
+noremap  Ä [
+noremap! Ä [
+noremap  Ö <Bslash>
+noremap! Ö <Bslash>
+set cpo+=<

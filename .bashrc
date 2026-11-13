@@ -75,12 +75,18 @@ if tty -s; then
         
         # Use this in umad.polisen.se (VDI), but not in lxvdi
         if [[ -r $my_real_home/.keymap-iso646 && ! $host =~ ^LXVDI ]]; then
+          # Make vim use the same mapping
+          export VIMINIT="so $my_real_home/.vimrc | so $my_real_home/.vimrc-iso646"
           bind -f $my_real_home/.keymap-iso646
-          alias unswe="bind -f $my_real_home/.keymap-iso646"
+          unswe() {
+            bind -f $my_real_home/.keymap-iso646
+            export VIMINIT="so $my_real_home/.vimrc | so $my_real_home/.vimrc-iso646"
+          }
           swe() {
             for c in å ä ö Å Ä Ö; do
               bind -r "$c"
             done
+            unset VIMINIT
           }
         fi
     fi
