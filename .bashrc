@@ -22,10 +22,6 @@ elif [[ -r /home/u0043002/.functions ]]; then
     my_real_home=/home/u0043002
 fi
 
-if [[ -d /home/196603089076 ]]; then
-    echo "Warning! /home/196603089076 exists!" >&2
-fi
-
 [[ "$os" ]] || . $my_real_home/.functions
 
 PATH=$(setpath ~/${site}/bin ~/bin ~/perl ~/.local/bin ~/.npm-global/bin ~/.perl6/bin /usr/local/adm/bin /usr/local/bin \
