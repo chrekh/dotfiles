@@ -26,11 +26,10 @@ elif [[ $os == Su ]]; then
     alias ll='ls -hal --time-style="+%y-%m-%d %H:%M:%S"'
 fi
 
-# Remove alias vi (if set by /etc/profile)
-alias vi >/dev/null 2>&1 && unalias vi
-# But add it if vi is not available, but vim is.
-if ! hash vi > /dev/null 2>&1; then
-    hash vim > /dev/null 2>&1 && alias vi=vim
+# Let vi mean $EDITOR (and drop any alias vi from /etc/profile)
+unalias vi 2>/dev/null
+if [[ $EDITOR != vi ]]; then
+    alias vi="$EDITOR"
 fi
 
 alias rootxauth='sudo -H xauth add `xauth list $DISPLAY`'
