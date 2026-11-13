@@ -132,20 +132,13 @@ if [[ $dist == Gentoo ]]; then
     alias equery='equery --nocolor'
     alias genlop='genlop --nocolor'
     alias eix='eix -n'
-    worldopts='--oneshot --deep --update --ask --verbose y --keep-going --newuse --with-bdeps y --changed-deps --verbose-conflicts --backtrack=8 --autounmask-backtrack=y'
+    worldopts='--ask --verbose --update --deep --changed-use --keep-going --verbose-conflicts'
     case $host in
-        jane)
-            worldopts="$worldopts --jobs=5 --load-average=10"
-            ;;
-        ender)
-            worldopts="$worldopts --jobs=2 --load-average=4"
-            ;;
-        bean)
-            worldopts="$worldopts --jobs=2 --load-average=4"
-            ;;
+        jane)       worldopts+=' --jobs=5 --load-average=10' ;;
+        ender|bean) worldopts+=' --jobs=2 --load-average=4' ;;
     esac
     # shellcheck disable=SC2139
-    alias world="sudo emerge $worldopts @system @world @preserved-rebuild"
+    alias world="sudo emerge $worldopts @world"
 fi
 
 if pum < /dev/null > /dev/null 2>&1; then
