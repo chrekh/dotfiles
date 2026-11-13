@@ -13,10 +13,6 @@ export PERL5LIB
 export PAGER='less -idQMXsR'
 export LESS=idQMX
 
-export EDITOR=vi
-if ! hash vi > /dev/null 2>&1; then
-  hash vim > /dev/null 2>&1 && EDITOR=vim
-fi
 export CHESSDIR=~/chess
 
 export BOKSRULE_DEFAULT_FIELDS=id,u,c,method,source,destination,program,target-user,file

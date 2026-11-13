@@ -52,6 +52,12 @@ MANPATH=$(setpath /usr/local/adm/man /opt/puppet/share/ma1n \
     /opt/umtool/man /opt/cfengine/cfe/man
 )
 
+# vi, or vim if there is no vi
+export EDITOR=vi
+if ! type -P vi >/dev/null && type -P vim >/dev/null; then
+    EDITOR=vim
+fi
+
 if [[ "$dist" == "RedHat" ]]; then
     [[ "$sclsetup" ]] || . $my_real_home/.sclsetup
 fi
