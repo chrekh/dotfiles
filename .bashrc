@@ -71,7 +71,7 @@ if tty -s; then
         || $domain = pki.polisen.se || $domain = exkop.polisen.se || $domain = doris.polisen.se \
         || $domain = mgmt.polisen.se || $domain = rps.police.se || $domain = bd.polisen.se \
         || $domain = umad.utv.polisen.se \
-        || $host = NT330595 || $host = NT462792 ]]; then
+        || $os = MI  ]]; then
         
         # Use this in umad.polisen.se (VDI), but not in lxvdi
         if [[ -r $my_real_home/.keymap-iso646 && ! $host =~ ^LXVDI ]]; then
