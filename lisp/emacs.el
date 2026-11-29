@@ -26,7 +26,12 @@
 	 (edit-server-start))
        ))
 
-(modify-syntax-entry ?_ "w")
+;; Always treat _ as a word character, also in modes with their own
+;; syntax tables (C, Python, Lisp, ...).
+(defun che-underscore-is-word ()
+  (modify-syntax-entry ?_ "w"))
+(modify-syntax-entry ?_ "w" (standard-syntax-table))
+(add-hook 'after-change-major-mode-hook #'che-underscore-is-word)
 
 (put 'set-fill-column 'disabled nil)
 (put 'narrow-to-region 'disabled nil)
