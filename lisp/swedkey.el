@@ -94,10 +94,10 @@ This minor mode binds keys [\\]{|} to insert Swedish letters.
 
 ;; Function to set the mode in minibuffer ( if active in previous buffer )
 (defun swedish-keys-minibuf-setup ()
-  (setq swedish-keys-mode
-	(save-excursion
-	  (set-buffer (window-buffer minibuffer-scroll-window))
-	  swedish-keys-mode)))
+  (let ((win (minibuffer-selected-window)))
+    (setq swedish-keys-mode
+          (and win
+               (buffer-local-value (quote swedish-keys-mode) (window-buffer win))))))
 
 ;; And run that when entering the minibuffer
 (add-hook 'minibuffer-setup-hook 'swedish-keys-minibuf-setup)
