@@ -11,7 +11,7 @@
 
 (load "loads")
 
-(cond ((and window-system (not (featurep 'xemacs))) 
+(cond (window-system
        (load "x-setup")
        (load-library "server")
        (setq server-window (lambda (buf) (switch-to-buffer-other-frame buf)))
@@ -36,4 +36,3 @@
 (put 'set-fill-column 'disabled nil)
 (put 'narrow-to-region 'disabled nil)
 (put 'eval-expression 'disabled nil)
-(setq load-home-init-file t) ; don't load init file from ~/.xemacs/init.el
