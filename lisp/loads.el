@@ -15,10 +15,6 @@
 (load "bindings")
 (load "variables")
 (load "clearcase" t)
-(if window-system
-    (progn
-      (load "frame")
-      ))
 
 (autoload 'nftables-mode "nftables-mode" nil t)
 (autoload 'html-helper-mode "html-helper-mode" nil t)
