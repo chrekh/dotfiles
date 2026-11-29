@@ -129,30 +129,30 @@
     (setq wormy-down wormy-right)(setq wormy-right 0)))
 
 (defun wormy-highscore (score length)
-  (let (buffer)
+  (let ((buffer (find-file-noselect wormy-highscore-file)))
     (unwind-protect
-	(setq buffer (find-file wormy-highscore-file))
 	(progn
-	  (setq buffer-read-only nil)
-	  (goto-char (point-max))
-	  (insert (format "%8d  %3d   %-8s  %s %s  on  %s\n"
-			  score length
-			  (user-login-name)
-			  (substring (current-time-string) 4 9)
-			  (substring (current-time-string) -4)
-			  (system-name)))
-	  (shell-command-on-region (point-min) (point-max) "sort -n -r" t)
-	  (goto-line 21)
-	  (move-to-column 0)
-	  (delete-region (point) (point-max))
-	  (save-buffer 0)
+	  (with-current-buffer buffer
+	    (setq buffer-read-only nil)
+	    (goto-char (point-max))
+	    (insert (format "%8d  %3d   %-8s  %s %s  on  %s\n"
+			    score length
+			    (user-login-name)
+			    (substring (current-time-string) 4 9)
+			    (substring (current-time-string) -4)
+			    (system-name)))
+	    (shell-command-on-region (point-min) (point-max) "sort -n -r" t)
+	    ;; Keep the top 20
+	    (goto-char (point-min))
+	    (forward-line 20)
+	    (delete-region (point) (point-max))
+	    (save-buffer 0))
 	  (switch-to-buffer "*wormy*")
 	  (erase-buffer)
 	  (insert-buffer-substring buffer)
 	  (goto-char (point-min))
 	  (insert "   Score length name      when            where")
 	  (newline)(newline))
-	
       (kill-buffer buffer))))
 
 (defun wormy-adjust-delay nil
