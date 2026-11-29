@@ -171,7 +171,7 @@
 	    wormy-previous-vindow-config (current-window-configuration)))
   
   (switch-to-buffer (get-buffer-create "*wormy*"))
-  (make-variable-buffer-local 'global-mode-string)
+  (make-local-variable 'global-mode-string)
   (random t)
   (let* (
 	 (col 1)(pointer 0)
