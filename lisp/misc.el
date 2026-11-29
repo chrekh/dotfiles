@@ -58,32 +58,6 @@
       (beginning-of-buffer)
     (goto-char (1+ (* (1- perc) (/ (point-max) 100))))))
   
-(defun revert-region (beg end)
-  "Reverse the order of the charaters in the region"
-  (interactive "r")
-  (let (old len)
-    (setq old (buffer-substring beg end))
-    (setq len (1- (length old)))
-    (goto-char beg)
-    (delete-region beg end)
-    (while (>= len 0)
-      (insert (aref old len))
-      (-- len))))
-  
-(defun revert-line ()
-  "Reverse the order of the charaters in the line point is in."
-  (interactive)
-  (beginning-of-line)
-  (revert-region (point) (progn (end-of-line) (point))))
-
-(defun revert-lines-region (beg end)
-  "Revert every line in region."
-  (interactive "r")
-  (goto-char beg)
-  (while (< (point) end)
-    (revert-line)
-    (forward-line 1)))
-
 (defun delete-line ()
   "Delete the current line."
   (interactive)
