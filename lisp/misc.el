@@ -111,12 +111,6 @@ of copy-above-char.")
       (tabify start (point-max)))
     (message "Picture cleaned and tabified")))
 
-(defun size-of-display () "Print size of your display."
-  (interactive)
-  (message "%d*%d."
-	   (screen-height)
-	   (screen-width)))
-
 (defconst complete-distance '1000
   "*Longest distance to search for completions in complete-search-word")
 
