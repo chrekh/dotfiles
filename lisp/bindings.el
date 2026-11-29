@@ -14,7 +14,5 @@
 
 (cond ((fboundp 'magit-status)
        (define-key global-map "\C-xvf" 'magit-status)))
-(cond ((>= emacs-major-version 21)
-       (define-key global-map [home] 'beginning-of-buffer)
-       (define-key global-map [end] 'end-of-buffer)
-       ))
+(define-key global-map [home] 'beginning-of-buffer)
+(define-key global-map [end] 'end-of-buffer)
