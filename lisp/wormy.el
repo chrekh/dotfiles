@@ -138,7 +138,7 @@
 	    (insert (format "%8d  %3d   %-8s  %s %s  on  %s\n"
 			    score length
 			    (user-login-name)
-			    (substring (current-time-string) 4 9)
+			    (substring (current-time-string) 4 10)
 			    (substring (current-time-string) -4)
 			    (system-name)))
 	    (shell-command-on-region (point-min) (point-max) "sort -n -r" t)
