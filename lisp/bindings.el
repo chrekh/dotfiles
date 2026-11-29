@@ -1,11 +1,6 @@
 ;;; ...  -*- lexical-binding: t -*-
 
-;; Exchange bindings for "RETURN" and "LINEFEED" to support indentation.
-(define-key global-map "\C-j" 'newline)
-(define-key global-map "\C-m" 'reindent-then-newline-and-indent)
-
 (define-key global-map "\C-x\C-o" 'bury-buffer)
-(define-key global-map "\C-m" 'newline-and-indent)
 (define-key global-map "\C-d" 'delete-char-or-list)
 (define-key global-map "\C-u" 'kill-whole-line) ; like kill-whole-line in ~/.inputrc
 (define-key global-map "\C-z" 'universal-argument) ; C-u is kill-whole-line
