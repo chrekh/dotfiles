@@ -133,7 +133,7 @@
     (unwind-protect
 	(setq buffer (find-file wormy-highscore-file))
 	(progn
-	  (if buffer-read-only (toggle-read-only))
+	  (setq buffer-read-only nil)
 	  (goto-char (point-max))
 	  (insert (format "%8d  %3d   %-8s  %s %s  on  %s\n"
 			  score length
@@ -148,7 +148,7 @@
 	  (save-buffer 0)
 	  (switch-to-buffer "*wormy*")
 	  (erase-buffer)
-	  (insert-buffer buffer)
+	  (insert-buffer-substring buffer)
 	  (goto-char (point-min))
 	  (insert "   Score length name      when            where")
 	  (newline)(newline))
@@ -175,9 +175,8 @@
   (random t)
   (let* (
 	 (col 1)(pointer 0)
-	 (worm-time (car (cdr (current-time))))
 	 (snacs 8)(worm-length 4)(worm-hinders 0)(score 0)
-	 game-over stop char row input
+	 game-over char row input
 	 (sudd-vect (make-vector worm-max-length (vector 0 0))))
     
     (setq wormy-width (if (< (- (window-width) 2) 80) (- (window-width) 2)
@@ -190,8 +189,8 @@
     (setq wormy-delay 0.13)
     
     (erase-buffer)
-    (insert-string wormy-message)
-    (beginning-of-buffer)
+    (insert wormy-message)
+    (goto-char (point-min))
     (sit-for 0)
     ; This should rather be some kind of "Press any key to continue"
     (while (not (y-or-n-p "Are you ready? ")))
@@ -244,8 +243,8 @@
 		(progn (setq worm-hinders (1+ worm-hinders))
 		       (wormy-make-hinder)))
 	    (wormy-make-snack))
-	  (setq global-mode-string (concat "Score: " (int-to-string score)
-					   " length: " (int-to-string worm-length)))
+	  (setq global-mode-string (concat "Score: " (number-to-string score)
+					   " length: " (number-to-string worm-length)))
 	  (setq worm-counter (1+ worm-counter))
 	  (sit-for wormy-delay)  ;; make changes visible, and delay a little.
 	  (aset sudd-vect pointer (vector col row)) ;; store position for
@@ -261,20 +260,20 @@
     (sit-for 1)
     (while (input-pending-p) (read-char))
     (forward-char 5) (delete-char 13)
-    (insert-string "*************")
+    (insert "*************")
     (forward-line 1)
     (forward-char 5) (delete-char 13)
-    (insert-string "* Game Over *")
+    (insert "* Game Over *")
     (forward-line 1)
     (forward-char 5) (delete-char 13)
-    (insert-string "*************")
+    (insert "*************")
     (forward-line 1)
-    (forward-char 5) (delete-char (+ 9 (length (int-to-string score))))  
-    (insert-string " Score: " (int-to-string score) " ")
+    (forward-char 5) (delete-char (+ 9 (length (number-to-string score))))  
+    (insert " Score: " (number-to-string score) " ")
     (goto-char (point-min))
     (sit-for 3)
     (wormy-highscore score worm-length)
-    (if (setq stop (y-or-n-p "Play again? "))
+    (if (y-or-n-p "Play again? ")
 	(wormy))
     (message "")
     (set-window-configuration wormy-previous-vindow-config)
