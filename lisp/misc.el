@@ -58,13 +58,6 @@
       (beginning-of-buffer)
     (goto-char (1+ (* (1- perc) (/ (point-max) 100))))))
   
-(defun delete-line ()
-  "Delete the current line."
-  (interactive)
-  (let (( kill-whole-line t))
-    (beginning-of-line)
-    (kill-line)))
-    
 (defun insert-key-description ()
   "Read a character from the command input (keyboard or macro).
 It is inserted as a pretty description of command character KEY.
