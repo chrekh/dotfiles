@@ -37,6 +37,7 @@ fi
 
 for h in "${hosts[@]}"; do
   host="$h"
+  unset domain fqdn
   for dc in '' .dc .dc-ost .dc-orb; do
     for dom in .prod .pki .mgmt .dmz .nimdc .exkop .infra ''; do
       # Use ping to find domain
