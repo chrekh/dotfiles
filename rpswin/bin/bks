@@ -37,17 +37,16 @@ fi
 
 for h in "${hosts[@]}"; do
   host="$h"
-  for dom in .pki.polisen.se .dc.polisen.se .mgmt.polisen.se '' \
-             .dmz.polisen.se .nimdc.polisen.se .exkop.polisen.se \
-             .infra.polisen.se \
-             .polisen.se; do                             
-    # Use ping to find domain
-    fqdn=$(ping -n 1 -w 1 "${h}$dom" 2>/dev/null | awk '/^Pinging/{print $2}')
-    if [[ $fqdn ]]; then
-      domain=${fqdn#*.}
-      host=${host%%.*}
-      break
-    fi
+  for dc in '' .dc .dc-ost .dc-orb; do
+    for dom in .prod .pki .mgmt .dmz .nimdc .exkop .infra ''; do
+      # Use ping to find domain
+      fqdn=$(ping -n 1 -w 1 "${h}${dom}${dc}.polisen.se" 2>/dev/null | awk '/^Pinging/{print $2}')
+      if [[ $fqdn ]]; then
+        domain=${fqdn#*.}
+        host=${host%%.*}
+        break 2
+      fi
+    done
   done
 
   if [[ ! $domain ]]; then
