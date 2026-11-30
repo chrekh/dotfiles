@@ -68,8 +68,8 @@
 
 (add-hook 'mail-setup-hook 'mail-abbrevs-setup)
 
-(if (fboundp 'global-font-lock-mode)  (global-font-lock-mode 1))
-(if (fboundp 'global-auto-revert-mode) (global-auto-revert-mode 1))
+(global-font-lock-mode 1)
+(global-auto-revert-mode 1)
 
 (fset 'yes-or-no-p 'y-or-n-p)
 (fset 'j-or-n-p 'y-or-n-p)

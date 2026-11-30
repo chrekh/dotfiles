@@ -1,13 +1,10 @@
 ;;; ...  -*- lexical-binding: t -*-
 
-;; Exchange bindings for "RETURN" and "LINEFEED" to support indentation.
-(define-key global-map "\C-j" 'newline)
-(define-key global-map "\C-m" 'reindent-then-newline-and-indent)
-
 (define-key global-map "\C-x\C-o" 'bury-buffer)
-(define-key global-map "\C-m" 'newline-and-indent)
 (define-key global-map "\C-d" 'delete-char-or-list)
-(define-key global-map "\C-u" 'delete-line)
+(define-key global-map "\C-u" 'kill-whole-line) ; like kill-whole-line in ~/.inputrc
+(define-key global-map "\C-z" 'universal-argument) ; C-u is kill-whole-line
+(define-key universal-argument-map "\C-z" 'universal-argument-more)
 (define-key global-map "\C-cw" 'append-signature-long)
 (define-key global-map "\C-c\C-w" 'append-signature-short)
 (define-key global-map "\M-g" 'goto-line)
@@ -17,28 +14,5 @@
 
 (cond ((fboundp 'magit-status)
        (define-key global-map "\C-xvf" 'magit-status)))
-(cond ((>= emacs-major-version 21)
-       (define-key global-map [home] 'beginning-of-buffer)
-       (define-key global-map [end] 'end-of-buffer)
-       ))
-
-(cond ((getenv "PUTTY")
-       (define-key global-map [find] 'beginning-of-buffer)
-       (define-key global-map [select] 'end-of-buffer)
-       (define-key global-map [kp-0] "0")
-       (define-key global-map [kp-1] "1")
-       (define-key global-map [kp-2] "2")
-       (define-key global-map [kp-3] "3")
-       (define-key global-map [kp-4] "4")
-       (define-key global-map [kp-5] "5")
-       (define-key global-map [kp-6] "6")
-       (define-key global-map [kp-7] "7")
-       (define-key global-map [kp-8] "8")
-       (define-key global-map [kp-9] "9")
-       (define-key global-map [kp-divide] "/")
-       (define-key global-map [kp-multiply] "*")
-       (define-key global-map [kp-subtract] "-")
-       (define-key global-map [kp-add] "+")
-       (define-key global-map [kp-enter] 'newline)
-       (define-key global-map "On" ",")
-       ))
+(define-key global-map [home] 'beginning-of-buffer)
+(define-key global-map [end] 'end-of-buffer)

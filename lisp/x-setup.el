@@ -5,7 +5,6 @@
 (toggle-scroll-bar 1)
 (transient-mark-mode 1)
 (setq mark-even-if-inactive t)
-(global-unset-key "\C-z")
 (global-unset-key "\C-x\C-z")
 
 ;; fringe TEST-line       sdf                    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                     sdf------------------------------
@@ -30,20 +29,15 @@
             (lambda (frame)
               (set-frame-height frame 37))))
 
-(cond ((>= emacs-major-version 21)
-       (tool-bar-mode -1)
-       (blink-cursor-mode -1)
-       (mouse-wheel-mode 1)
-       (modify-face 'fringe "#000000" "#ffb0b0" nil nil nil nil)
-       ))
+(tool-bar-mode -1)
+(blink-cursor-mode -1)
+(mouse-wheel-mode 1)
+(modify-face 'fringe "#000000" "#ffb0b0" nil nil nil nil)
 
-(cond ((>= emacs-major-version 24)
-       (setq select-active-regions 'only
-             x-select-enable-primary t
-             x-select-enable-clipboard t
-             mouse-drag-copy-region t
-             )
-       ))
+(setq select-active-regions 'only
+      x-select-enable-primary t
+      x-select-enable-clipboard t
+      mouse-drag-copy-region t)
 
 (set-mouse-color "Black")
 

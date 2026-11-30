@@ -5,19 +5,19 @@
 ;;; Commentary:
 
 ;; Function `swedish-keys-mode' activates a minor mode in which old style
-;; ISO-646-SE 7bit "}{|" are translated into ISO-8859-1 8bit "åäö".
+;; ISO-646-SE 7bit "}{|" are translated into ISO-8859-1 8bit "Ã¥Ã¤Ã¶".
 ;;
 ;; This file is derived from `swe728.el'
 ;; which in turn was derived from `iso-acc.el'.
 ;;
 ;; In `swedish-keys-mode', the following keys are re-mapped (both ways):
 ;;
-;;   }  <->  å
-;;   {  <->  ä
-;;   |  <->  ö
-;;   ]  <->  Å
-;;   [  <->  Ä
-;;   \  <->  Ö
+;;   }  <->  Ã¥
+;;   {  <->  Ã¤
+;;   |  <->  Ã¶
+;;   ]  <->  Ã…
+;;   [  <->  Ã„
+;;   \  <->  Ã–
 
 (provide 'swedkey)
 
@@ -90,14 +90,14 @@ This minor mode binds keys [\\]{|} to insert Swedish letters.
 (or (assq 'swedish-keys-mode minor-mode-alist)
     (setq minor-mode-alist
  	  (append minor-mode-alist
- 		  '((swedish-keys-mode " ÅÄÖ")))))
+ 		  '((swedish-keys-mode " Ã…Ã„Ã–")))))
 
 ;; Function to set the mode in minibuffer ( if active in previous buffer )
 (defun swedish-keys-minibuf-setup ()
-  (setq swedish-keys-mode
-	(save-excursion
-	  (set-buffer (window-buffer minibuffer-scroll-window))
-	  swedish-keys-mode)))
+  (let ((win (minibuffer-selected-window)))
+    (setq swedish-keys-mode
+          (and win
+               (buffer-local-value (quote swedish-keys-mode) (window-buffer win))))))
 
 ;; And run that when entering the minibuffer
 (add-hook 'minibuffer-setup-hook 'swedish-keys-minibuf-setup)
