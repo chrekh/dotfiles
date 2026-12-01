@@ -181,6 +181,10 @@ sub lookup {
     return $name if ( defined $name );
     ($name) = gethostbyname("${target}.pki.utv.polisen.se");
     return $name if ( defined $name );
+    ($name) = gethostbyname("${target}.utv.dc-ost.polisen.se");
+    return $name if ( defined $name );
+    ($name) = gethostbyname("${target}.utv.dc-orb.polisen.se");
+    return $name if ( defined $name );
 
     warn "Lookup $target failed!\n";
     return;
