@@ -207,6 +207,7 @@ Test (EnvMatch HOST jane) + "Strawberry"    Exec strawberry > ${HOME}/log/strawb
 Test (EnvMatch HOST jane) + "Evolution"     Exec evolution > ${HOME}/log/evolution 2>&1
 Test (EnvMatch HOST jane) + "Mu4e"	    Exec xon ender 'emacs -geometry 105x50+791+269 -f mu4e'&
 Test (EnvMatch HOST jane) + "Aumix"	    Exec aumix
+Test (EnvMatch HOST bean) + "Mixer"	    Exec exec urxvt -title alsamixer -e alsamixer -c 0
 Test (EnvMatch HOST jane) + "slack"	    Exec slack
 Test (EnvMatch HOST bean) + "slack"	    Exec slack
 Test (EnvMatch HOST jane) + "Virtmanager"   Exec virt-manager
@@ -262,6 +263,7 @@ Key	XF86MonBrightnessDown A N exec xbacklight -dec 5
 Key	XF86MonBrightnessUp   A N exec xbacklight -inc 5
 Key     XF86AudioRaiseVolume  A N exec $HOME/bin/volume-osd.bash 1db+
 Key     XF86AudioLowerVolume  A N exec $HOME/bin/volume-osd.bash 1db-
+Key     XF86AudioMute         A N exec $HOME/bin/volume-osd.bash toggle
 Key     Tab     A       M     GotoDesk 1 0 1
 
 ########################## Icon Manager ####################################
