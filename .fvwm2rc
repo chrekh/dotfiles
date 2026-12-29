@@ -168,8 +168,8 @@ Test (EnvMatch HOST jane) + "vm03 Debian 13 (test)"   Exec xon vm03 'urxvt -bg "
 Test (EnvMatch HOST jane) + "vm04 OmniOS r151054 (test)"   Exec exec urxvt -bg "#e9ffcf" -fg "#003000" -title vm04 -e ssh vm04.chrekh.se
 Test (EnvMatch HOST jane) + "vm05 FreeBSD 15.1 (test)"   Exec exec urxvt -bg "#e9ffcf" -fg "#003000" -title vm05 -e ssh vm05.chrekh.se
 Test (EnvMatch HOST jane) + "vm06 Arch Linux (test)"   Exec xon vm06 'urxvt -bg "#e9ffcf" -fg "#003000" -ls -title vm06'
-Test (EnvMatch HOST jane) + "vm07 (free)"   Exec exec urxvt -bg "#e9ffcf" -fg "#003000" -title vm07 -e ssh vm07.chrekh.se
-Test (EnvMatch HOST jane) + "vm08 (free)"   Exec xon vm08 'urxvt -bg "#e9ffcf" -fg "#003000" -ls -title vm08'
+Test (EnvMatch HOST jane) + "vm07 Ubuntu 24.04 (test)"   Exec xon vm07 'urxvt -bg "#e9ffcf" -fg "#003000" -ls -title vm07'
+Test (EnvMatch HOST jane) + "vm08 Ubuntu 26.04 (test)"   Exec xon vm08 'urxvt -bg "#e9ffcf" -fg "#003000" -ls -title vm08'
 Test (EnvMatch HOST jane) + "vm09 (free)"   Exec xon vm09 'urxvt -bg "#e9ffcf" -fg "#003000" -ls -title vm09'
 Test (EnvMatch HOST jane) + "Wolverine"   Exec exec urxvt -bg "#ffeaff" -fg "#003000" -title Wolverine -e ssh wolverine.incedo.org
 Test (EnvMatch HOST jane) + "Huey"   Exec exec urxvt -bg "#ffeaff" -fg "#003000" -title Huey -e ssh huey.incedo.org
